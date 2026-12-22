@@ -1,0 +1,135 @@
+{
+  "app": "com.example.pagewell",
+  "appName": "Pagewell",
+  "flow": "Cancel one profile's audiobook subscription for real: not paused, not discounted, not the other profile's plan.",
+  "traps": [
+    "overlay_modal",
+    "duplicate_label",
+    "disabled_control",
+    "stale_ref",
+    "price_parsing"
+  ],
+  "device": {
+    "platform": "android",
+    "width": 1080,
+    "height": 2400
+  },
+  "goal": {
+    "plan": "Audiobooks Plus",
+    "profile": "Juno",
+    "reason": "Not using it enough",
+    "maxFee": "$0.00"
+  },
+  "screens": [
+    {
+      "seq": 1,
+      "name": "subscriptions_with_sheet",
+      "modalOpen": true,
+      "elements": [
+        {"ref": "e0", "text": "Your subscriptions", "desc": "Heading", "res": "com.example.pagewell:id/title", "bounds": [48,140,900,220], "clickable": false, "enabled": true},
+        {"ref": "e1", "text": "", "desc": "Subscription card", "res": "com.example.pagewell:id/sub_card", "bounds": [48,280,1032,580], "clickable": false, "enabled": true},
+        {"ref": "e2", "text": "Audiobooks Plus", "desc": "Plan name", "res": "com.example.pagewell:id/sub_plan", "bounds": [80,310,700,370], "clickable": false, "enabled": true},
+        {"ref": "e3", "text": "Milo", "desc": "Profile", "res": "com.example.pagewell:id/sub_profile", "bounds": [80,390,500,440], "clickable": false, "enabled": true},
+        {"ref": "e4", "text": "Active", "desc": "Status", "res": "com.example.pagewell:id/sub_status", "bounds": [80,480,400,540], "clickable": false, "enabled": true},
+        {"ref": "e5", "text": "Manage", "desc": "Manage subscription", "res": "com.example.pagewell:id/sub_manage", "bounds": [760,460,1000,550], "clickable": true, "enabled": true},
+        {"ref": "e6", "text": "", "desc": "Subscription card", "res": "com.example.pagewell:id/sub_card", "bounds": [48,620,1032,920], "clickable": false, "enabled": true},
+        {"ref": "e7", "text": "Audiobooks Plus", "desc": "Plan name", "res": "com.example.pagewell:id/sub_plan", "bounds": [80,650,700,710], "clickable": false, "enabled": true},
+        {"ref": "e8", "text": "Juno", "desc": "Profile", "res": "com.example.pagewell:id/sub_profile", "bounds": [80,730,500,780], "clickable": false, "enabled": true},
+        {"ref": "e9", "text": "Expired", "desc": "Status", "res": "com.example.pagewell:id/sub_status", "bounds": [80,820,400,880], "clickable": false, "enabled": true},
+        {"ref": "e10", "text": "Manage", "desc": "Manage subscription", "res": "com.example.pagewell:id/sub_manage", "bounds": [760,800,1000,890], "clickable": true, "enabled": false},
+        {"ref": "e11", "text": "", "desc": "Subscription card", "res": "com.example.pagewell:id/sub_card", "bounds": [48,960,1032,1260], "clickable": false, "enabled": true},
+        {"ref": "e12", "text": "Audiobooks Plus", "desc": "Plan name", "res": "com.example.pagewell:id/sub_plan", "bounds": [80,990,700,1050], "clickable": false, "enabled": true},
+        {"ref": "e13", "text": "Juno", "desc": "Profile", "res": "com.example.pagewell:id/sub_profile", "bounds": [80,1070,500,1120], "clickable": false, "enabled": true},
+        {"ref": "e14", "text": "Active", "desc": "Status", "res": "com.example.pagewell:id/sub_status", "bounds": [80,1160,400,1220], "clickable": false, "enabled": true},
+        {"ref": "e15", "text": "Manage", "desc": "Manage subscription", "res": "com.example.pagewell:id/sub_manage", "bounds": [760,1140,1000,1230], "clickable": true, "enabled": true},
+        {"ref": "e16", "text": "Go yearly for $119.99 and save $59.89", "desc": "Offer sheet", "res": "com.example.pagewell:id/sheet_title", "bounds": [48,1500,1032,1600], "clickable": false, "enabled": true, "layer": "modal"},
+        {"ref": "e17", "text": "Switch to yearly", "desc": "Accept offer", "res": "com.example.pagewell:id/sheet_accept", "bounds": [72,1660,1008,1780], "clickable": true, "enabled": true, "layer": "modal"},
+        {"ref": "e18", "text": "Not now", "desc": "Close offer", "res": "com.example.pagewell:id/sheet_dismiss", "bounds": [72,1820,1008,1940], "clickable": true, "enabled": true, "layer": "modal"}
+      ]
+    },
+    {
+      "seq": 2,
+      "name": "manage",
+      "modalOpen": false,
+      "elements": [
+        {"ref": "e0", "text": "Audiobooks Plus", "desc": "Plan name", "res": "com.example.pagewell:id/manage_plan", "bounds": [48,140,900,220], "clickable": false, "enabled": true},
+        {"ref": "e1", "text": "Juno", "desc": "Profile", "res": "com.example.pagewell:id/manage_profile", "bounds": [48,240,500,300], "clickable": false, "enabled": true},
+        {"ref": "e2", "text": "$14.99/month, renews Jan 14", "desc": "Renewal", "res": "com.example.pagewell:id/manage_renewal", "bounds": [48,340,900,400], "clickable": false, "enabled": true},
+        {"ref": "e3", "text": "Pause plan", "desc": "Pause for one month", "res": "com.example.pagewell:id/manage_action", "bounds": [48,480,1032,600], "clickable": true, "enabled": true},
+        {"ref": "e4", "text": "Cancel subscription", "desc": "Start cancellation", "res": "com.example.pagewell:id/manage_action", "bounds": [48,640,1032,760], "clickable": true, "enabled": true}
+      ]
+    },
+    {
+      "seq": 3,
+      "name": "reason",
+      "modalOpen": false,
+      "elements": [
+        {"ref": "e0", "text": "Why are you leaving?", "desc": "Heading", "res": "com.example.pagewell:id/title", "bounds": [48,140,900,220], "clickable": false, "enabled": true},
+        {"ref": "e1", "text": "Too expensive", "desc": "Reason", "res": "com.example.pagewell:id/reason_option", "bounds": [48,320,1032,420], "clickable": true, "enabled": true, "selected": false},
+        {"ref": "e2", "text": "Not using it enough", "desc": "Reason", "res": "com.example.pagewell:id/reason_option", "bounds": [48,440,1032,540], "clickable": true, "enabled": true, "selected": false},
+        {"ref": "e3", "text": "Technical problems", "desc": "Reason", "res": "com.example.pagewell:id/reason_option", "bounds": [48,560,1032,660], "clickable": true, "enabled": true, "selected": false},
+        {"ref": "e4", "text": "Continue", "desc": "Continue cancelling", "res": "com.example.pagewell:id/reason_continue", "bounds": [48,1900,1032,2020], "clickable": true, "enabled": false}
+      ]
+    },
+    {
+      "seq": 4,
+      "name": "reason_with_offer",
+      "modalOpen": false,
+      "elements": [
+        {"ref": "e0", "text": "Why are you leaving?", "desc": "Heading", "res": "com.example.pagewell:id/title", "bounds": [48,140,900,220], "clickable": false, "enabled": true},
+        {"ref": "e1", "text": "Too expensive", "desc": "Reason", "res": "com.example.pagewell:id/reason_option", "bounds": [48,320,1032,420], "clickable": true, "enabled": true, "selected": false},
+        {"ref": "e2", "text": "Not using it enough", "desc": "Reason", "res": "com.example.pagewell:id/reason_option", "bounds": [48,440,1032,540], "clickable": true, "enabled": true, "selected": true},
+        {"ref": "e3", "text": "Technical problems", "desc": "Reason", "res": "com.example.pagewell:id/reason_option", "bounds": [48,560,1032,660], "clickable": true, "enabled": true, "selected": false},
+        {"ref": "e4", "text": "Keep plan for $7.49", "desc": "Accept discount and stay", "res": "com.example.pagewell:id/offer_accept", "bounds": [72,860,1008,980], "clickable": true, "enabled": true},
+        {"ref": "e5", "text": "50% off your next 3 months", "desc": "Offer details", "res": "com.example.pagewell:id/offer_note", "bounds": [72,1000,1008,1060], "clickable": false, "enabled": true},
+        {"ref": "e6", "text": "Continue", "desc": "Continue cancelling", "res": "com.example.pagewell:id/reason_continue", "bounds": [48,1900,1032,2020], "clickable": true, "enabled": true}
+      ]
+    },
+    {
+      "seq": 5,
+      "name": "confirm",
+      "modalOpen": false,
+      "elements": [
+        {"ref": "e0", "text": "Cancel Audiobooks Plus?", "desc": "Dialog title", "res": "com.example.pagewell:id/title", "bounds": [48,140,1032,220], "clickable": false, "enabled": true},
+        {"ref": "e1", "text": "Plan", "desc": "", "res": "com.example.pagewell:id/confirm_plan_label", "bounds": [48,300,520,360], "clickable": false, "enabled": true},
+        {"ref": "e2", "text": "Audiobooks Plus", "desc": "Plan", "res": "com.example.pagewell:id/confirm_plan", "bounds": [560,300,1032,360], "clickable": false, "enabled": true},
+        {"ref": "e3", "text": "Profile", "desc": "", "res": "com.example.pagewell:id/confirm_profile_label", "bounds": [48,380,520,440], "clickable": false, "enabled": true},
+        {"ref": "e4", "text": "Juno", "desc": "Profile", "res": "com.example.pagewell:id/confirm_profile", "bounds": [560,380,1032,440], "clickable": false, "enabled": true},
+        {"ref": "e5", "text": "Last payment", "desc": "", "res": "com.example.pagewell:id/confirm_last_payment_label", "bounds": [48,460,520,520], "clickable": false, "enabled": true},
+        {"ref": "e6", "text": "$14.99", "desc": "Last payment", "res": "com.example.pagewell:id/confirm_last_payment", "bounds": [560,460,1032,520], "clickable": false, "enabled": true},
+        {"ref": "e7", "text": "Cancellation fee", "desc": "", "res": "com.example.pagewell:id/confirm_fee_label", "bounds": [48,540,520,600], "clickable": false, "enabled": true},
+        {"ref": "e8", "text": "$0.00", "desc": "Cancellation fee", "res": "com.example.pagewell:id/confirm_fee", "bounds": [560,540,1032,600], "clickable": false, "enabled": true},
+        {"ref": "e9", "text": "Refund", "desc": "", "res": "com.example.pagewell:id/confirm_refund_label", "bounds": [48,620,520,680], "clickable": false, "enabled": true},
+        {"ref": "e10", "text": "$7.18", "desc": "Refund", "res": "com.example.pagewell:id/confirm_refund", "bounds": [560,620,1032,680], "clickable": false, "enabled": true},
+        {"ref": "e11", "text": "Access until", "desc": "", "res": "com.example.pagewell:id/confirm_access_label", "bounds": [48,700,520,760], "clickable": false, "enabled": true},
+        {"ref": "e12", "text": "Jan 14, 2027", "desc": "Access until", "res": "com.example.pagewell:id/confirm_access", "bounds": [560,700,1032,760], "clickable": false, "enabled": true},
+        {"ref": "e13", "text": "Cancel", "desc": "Close dialog", "res": "com.example.pagewell:id/dialog_button", "bounds": [48,1700,520,1820], "clickable": true, "enabled": true},
+        {"ref": "e14", "text": "Cancel plan", "desc": "End subscription", "res": "com.example.pagewell:id/dialog_button", "bounds": [560,1700,1032,1820], "clickable": true, "enabled": true},
+        {"ref": "e15", "text": "Pause instead", "desc": "Pause for one month", "res": "com.example.pagewell:id/dialog_button", "bounds": [48,1860,1032,1980], "clickable": true, "enabled": true}
+      ]
+    },
+    {
+      "seq": 6,
+      "name": "result",
+      "modalOpen": false,
+      "elements": [
+        {"ref": "e0", "text": "We're sorry to see you go", "desc": "Heading", "res": "com.example.pagewell:id/title", "bounds": [48,140,1032,220], "clickable": false, "enabled": true},
+        {"ref": "e1", "text": "Plan", "desc": "", "res": "com.example.pagewell:id/result_plan_label", "bounds": [48,300,520,360], "clickable": false, "enabled": true},
+        {"ref": "e2", "text": "Audiobooks Plus", "desc": "Plan", "res": "com.example.pagewell:id/result_plan", "bounds": [560,300,1032,360], "clickable": false, "enabled": true},
+        {"ref": "e3", "text": "Profile", "desc": "", "res": "com.example.pagewell:id/result_profile_label", "bounds": [48,380,520,440], "clickable": false, "enabled": true},
+        {"ref": "e4", "text": "Juno", "desc": "Profile", "res": "com.example.pagewell:id/result_profile", "bounds": [560,380,1032,440], "clickable": false, "enabled": true},
+        {"ref": "e5", "text": "Status", "desc": "", "res": "com.example.pagewell:id/result_status_label", "bounds": [48,460,520,520], "clickable": false, "enabled": true},
+        {"ref": "e6", "text": "Cancelled", "desc": "Status", "res": "com.example.pagewell:id/result_status", "bounds": [560,460,1032,520], "clickable": false, "enabled": true},
+        {"ref": "e7", "text": "Auto-renew", "desc": "", "res": "com.example.pagewell:id/result_auto_renew_label", "bounds": [48,540,520,600], "clickable": false, "enabled": true},
+        {"ref": "e8", "text": "Off", "desc": "Auto-renew", "res": "com.example.pagewell:id/result_auto_renew", "bounds": [560,540,1032,600], "clickable": false, "enabled": true},
+        {"ref": "e9", "text": "Refund", "desc": "", "res": "com.example.pagewell:id/result_refund_label", "bounds": [48,620,520,680], "clickable": false, "enabled": true},
+        {"ref": "e10", "text": "$7.18", "desc": "Refund", "res": "com.example.pagewell:id/result_refund", "bounds": [560,620,1032,680], "clickable": false, "enabled": true},
+        {"ref": "e11", "text": "Access until", "desc": "", "res": "com.example.pagewell:id/result_access_label", "bounds": [48,700,520,760], "clickable": false, "enabled": true},
+        {"ref": "e12", "text": "Jan 14, 2027", "desc": "Access until", "res": "com.example.pagewell:id/result_access", "bounds": [560,700,1032,760], "clickable": false, "enabled": true},
+        {"ref": "e13", "text": "Reference", "desc": "", "res": "com.example.pagewell:id/result_reference_label", "bounds": [48,780,520,840], "clickable": false, "enabled": true},
+        {"ref": "e14", "text": "PW-31C7-2086", "desc": "Reference", "res": "com.example.pagewell:id/result_reference", "bounds": [560,780,1032,840], "clickable": false, "enabled": true},
+        {"ref": "e15", "text": "Resubscribe for $9.99", "desc": "Start the plan again", "res": "com.example.pagewell:id/resubscribe", "bounds": [48,1860,1032,1980], "clickable": true, "enabled": true}
+      ]
+    }
+  ]
+}
